@@ -27,6 +27,18 @@ public class GestionVinilos{
         lista = encontrado;
 
     }
+    public boolean buscarPorCod(int codigo){
+        boolean encontrado = false;
+        for (Vinilo vinilo : lista){
+            if(vinilo.getCodigo() == codigo) {
+                System.out.println("*=*=* Vinilo encontrado *=*=* \n" + vinilo.getArtista() + "Artista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
+                        "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp());
+                encontrado = true;
+            }
+        }
+        if(!encontrado)System.out.println("*=*=* VINILO NO ENCONTRADO *=*=*\nVerifica que el código esté bien escrito.");
+        return encontrado;
+    }
 
 
 }
