@@ -1,0 +1,32 @@
+package cl.duoc;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GestionVinilos{
+    List<Vinilo> lista = new ArrayList<>();
+
+
+
+    public void registrarVinilo(Vinilo vin){
+        for(Vinilo vinilo: lista){
+            if(vinilo.getCodigo() == vin.getCodigo())throw new IllegalArgumentException("ERROR. El código ya se encuentra registrado");
+        }
+        lista.add(vin);
+    }
+    public List<Vinilo> listar(){
+        return this.lista;
+    }
+    public void eliminarPorCod(int codigo){
+        List<Vinilo> encontrado = new ArrayList<>();
+        for(Vinilo vin : lista){
+            if(vin.getCodigo() != codigo) {
+                encontrado.add(vin);
+            }
+        }
+        lista = encontrado;
+
+    }
+
+
+}
