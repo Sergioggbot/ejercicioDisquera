@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
         GestionVinilos listaMaestra = new GestionVinilos();
-        List<Vinilo> lista = listaMaestra.listar();
+
 
         Vinilo vin = new Vinilo(1234, "Paramore", "Riot!", "Rock alternativo", 21990, 4);
         Vinilo vin1 = new Vinilo(1232, "Daft Punk", "Discovery", "Electrónica", 25990, 2);
@@ -30,33 +30,107 @@ public class Main {
         while(continuar){
             System.out.println(menu);
             System.out.println("Ingrese una opcion: ");
-            int opcion = Integer.parseInt(scan.nextLine());
+            try {
 
-            switch (opcion){
-                case 1:
-                    System.out.println("En proceso...");
-                    break;
-                case 2:
-                    int codigo = Integer.parseInt(scan.nextLine());
-                    listaMaestra.buscarPorCod(codigo);
-                    break;
-                case 3:
-                    listaMaestra.verCatalogo();
-                    break;
-                case 9:
-                    System.out.println("BYE BYE");
-                    continuar = false;
-                    break;
-                case 4:
-                    System.out.println("Ingresa el código del disco que quieres actualizar: ");
-                    int codigoB = Integer.parseInt(scan.nextLine());
-                    System.out.println("Ingresa el nuevo stock disponible: ");
-                    int stockNuevo = Integer.parseInt(scan.nextLine());
-                    listaMaestra.actualizarPorCod(codigoB, stockNuevo);
+                int opcion = Integer.parseInt(scan.nextLine());
+                switch (opcion) {
+                    case 1:
+                        System.out.println("En proceso...");
+                        break;
+                    case 2:
+                        System.out.println("Ingrese código para buscar: ");
+                        int codigo = Integer.parseInt(scan.nextLine());
+                        listaMaestra.buscarPorCod(codigo);
+                        break;
+                    case 3:
+                        listaMaestra.verCatalogo();
+                        break;
+                    case 9:
+                        System.out.println("BYE BYE");
+                        continuar = false;
+                        break;
+                    case 4:
+                        System.out.println("Ingresa el código del disco que quieres actualizar: ");
+                        int codigoB = Integer.parseInt(scan.nextLine());
+                        System.out.println("Ingresa el nuevo stock disponible: ");
+                        int stockNuevo = Integer.parseInt(scan.nextLine());
+                        listaMaestra.actualizarPorCod(codigoB, stockNuevo);
+                        break;
 
 
+                }
+            }catch(NumberFormatException e ){
+                System.out.println("ERROR. Solo se admite formato numérico.");
+            }catch(IllegalArgumentException ex){
+                System.out.println("ERROR. Valor ingresado inválido.\nVerifique que cumple con las condiciones y vuelva a intentarlo.");
             }
         }
 
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

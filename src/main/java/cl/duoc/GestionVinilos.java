@@ -60,7 +60,12 @@ public class GestionVinilos{
     }
     public void actualizarPorCod(int codigo, int stockDisp){
         Vinilo vin = buscarCod(codigo);
-        vin.setStockDisp(stockDisp);
+        if(vin != null) {
+            vin.setStockDisp(stockDisp);
+        }
+        else{
+            System.out.println("ERROR. Código inválido");
+        }
 
     }
 

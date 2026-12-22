@@ -36,7 +36,7 @@ public class Vinilo {
         return this.stockDisp;
     }
     public void setCodigo(int codigo){
-        if(codigo < 0)throw new IllegalArgumentException("ERROR. Formato de código inválido.");
+        if(codigo < 0)throw new IllegalArgumentException("ERROR. Formato de código inválido. Debe ser mayor a 0");
         this.codigo = codigo;
     }
     public void setArtista(String artista){
