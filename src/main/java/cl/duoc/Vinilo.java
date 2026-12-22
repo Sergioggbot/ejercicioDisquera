@@ -16,6 +16,7 @@ public class Vinilo {
         setPrecioVenta(precioVenta);
         setStockDisp(stockDisp);
     }
+    public Vinilo(){}
     public int getCodigo(){
         return this.codigo;
     }

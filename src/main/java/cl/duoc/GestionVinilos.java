@@ -8,6 +8,7 @@ public class GestionVinilos{
 
 
 
+
     public void registrarVinilo(Vinilo vin){
         for(Vinilo vinilo: lista){
             if(vinilo.getCodigo() == vin.getCodigo())throw new IllegalArgumentException("ERROR. El código ya se encuentra registrado");
@@ -17,6 +18,7 @@ public class GestionVinilos{
     public List<Vinilo> listar(){
         return this.lista;
     }
+
     public void eliminarPorCod(int codigo){
         List<Vinilo> encontrado = new ArrayList<>();
         for(Vinilo vin : lista){
@@ -39,6 +41,29 @@ public class GestionVinilos{
         if(!encontrado)System.out.println("*=*=* VINILO NO ENCONTRADO *=*=*\nVerifica que el código esté bien escrito.");
         return encontrado;
     }
+    public Vinilo buscarCod(int codigo){
+        for(Vinilo vinilo : lista){
+            if(vinilo.getCodigo() == codigo){
+                System.out.println("*=*=* Vinilo encontrado *=*=*\nArtista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
+                        "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp());
+                return vinilo;
+            }
+        }return null;
+    }
+    public void verCatalogo(){
+        for(Vinilo vinilo : lista){
+            System.out.println("");
+            System.out.println("=*=*=*=*=*=*=*==*=*=*=*=*\nArtista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
+                    "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp()+"\n*=*=*=*=*=*=*=*=*=*=*");
+            System.out.println("");
+        }
+    }
+    public void actualizarPorCod(int codigo, int stockDisp){
+        Vinilo vin = buscarCod(codigo);
+        vin.setStockDisp(stockDisp);
+
+    }
+
 
 
 }

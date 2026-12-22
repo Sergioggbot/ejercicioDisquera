@@ -13,24 +13,47 @@ public class Main {
 
         Vinilo vin = new Vinilo(1234, "Paramore", "Riot!", "Rock alternativo", 21990, 4);
         Vinilo vin1 = new Vinilo(1232, "Daft Punk", "Discovery", "Electrónica", 25990, 2);
-
+        listaMaestra.registrarVinilo(vin);
+        listaMaestra.registrarVinilo(vin1);
         String menu = """
                 *=*=*=* DISQUERA *=*=*=*
                 
                 1. Registrar nuevo vinilo
                 2. Buscar por código
                 3. Ver todo el catálogo
-                4. Salir
+                4. Actualizar Stock
+                9. Salir
                 
                 *=*=*=*=*=*=*=*=*=*=*=*=*
                 """;
         boolean continuar = true;
         while(continuar){
             System.out.println(menu);
+            System.out.println("Ingrese una opcion: ");
             int opcion = Integer.parseInt(scan.nextLine());
 
             switch (opcion){
                 case 1:
+                    System.out.println("En proceso...");
+                    break;
+                case 2:
+                    int codigo = Integer.parseInt(scan.nextLine());
+                    listaMaestra.buscarPorCod(codigo);
+                    break;
+                case 3:
+                    listaMaestra.verCatalogo();
+                    break;
+                case 9:
+                    System.out.println("BYE BYE");
+                    continuar = false;
+                    break;
+                case 4:
+                    System.out.println("Ingresa el código del disco que quieres actualizar: ");
+                    int codigoB = Integer.parseInt(scan.nextLine());
+                    System.out.println("Ingresa el nuevo stock disponible: ");
+                    int stockNuevo = Integer.parseInt(scan.nextLine());
+                    listaMaestra.actualizarPorCod(codigoB, stockNuevo);
+
 
             }
         }
