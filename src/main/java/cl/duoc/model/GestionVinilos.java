@@ -51,15 +51,12 @@ public class GestionVinilos{
             System.out.println("ERROR. Código inválido");
         }
     }
-    public boolean revisarStock(){
+    public List<Vinilo> revisarStock(){
+        List<Vinilo> reponer = new ArrayList<>();
         for(Vinilo vin : lista){
             if(vin.getStockDisp() <= 2){
-                return true;
+                reponer.add(vin);
             }
-        }return false;
+        }return reponer;
     }
-
-
-
-
 }

@@ -3,6 +3,7 @@ package cl.duoc;
 import cl.duoc.model.GestionVinilos;
 import cl.duoc.model.Vinilo;
 
+import java.util.List;
 import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -24,7 +25,9 @@ public class Main {
                 2. Buscar por código
                 3. Ver todo el catálogo
                 4. Actualizar Stock
-                9. Salir
+                5. Revisar Stock
+                
+                0. Salir
                 
                 *=*=*=*=*=*=*=*=*=*=*=*=*
                 """;
@@ -36,6 +39,11 @@ public class Main {
 
                 int opcion = Integer.parseInt(scan.nextLine());
                 switch (opcion) {
+                    case 0:
+                        System.out.println("BYE BYE");
+                        continuar = false;
+                        break;
+
                     case 1:
                         System.out.println("En proceso...");
                         break;
@@ -48,15 +56,17 @@ public class Main {
 
                         for(Vinilo vinilo : listaMaestra.verCatalogo()){
                             System.out.println("");
-                            System.out.println("=*=*=*=*=*=*=*==*=*=*=*=*\nArtista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
-                                    "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp()+"\n*=*=*=*=*=*=*=*=*=*=*");
+                            System.out.println("=*=*=*=*=*=*=*==*=*=*=*=*" +
+                                    "\nArtista: " + vinilo.getArtista() +
+                                    "\nAlmbum: " + vinilo.getNombreAlbum() +
+                                    "\nGénero: " + vinilo.getGeneroMusical() +
+                                    "\nPrecio: " + vinilo.getPrecioVenta() +
+                                    "\nStock disponible: " + vinilo.getStockDisp()+
+                                    "\n*=*=*=*=*=*=*=*=*=*=*");
                             System.out.println("");
                         }
                         break;
-                    case 0:
-                        System.out.println("BYE BYE");
-                        continuar = false;
-                        break;
+
                     case 4:
                         System.out.println("Ingresa el código del disco que quieres actualizar: ");
                         int codigoB = Integer.parseInt(scan.nextLine());
@@ -64,8 +74,19 @@ public class Main {
                         int stockNuevo = Integer.parseInt(scan.nextLine());
                         listaMaestra.actualizarPorCod(codigoB, stockNuevo);
                         break;
+                    case 5:
+                        List<Vinilo> revisarStock = listaMaestra.revisarStock();
+                        if(!revisarStock.isEmpty()){
+                            for(Vinilo vinilos : revisarStock){
 
-
+                                System.out.println("NECESITA REPOSICIÓN: \nArtista: "+vinilos.getArtista()+
+                                        "\nAlbum: "+vinilos.getNombreAlbum()+
+                                        "\nStock actual: "+vinilos.getStockDisp());
+                            }
+                        }else{
+                            System.out.println("Ningún disco necesita reposición.");
+                        }
+                        break;
                 }
             }catch(NumberFormatException e ){
                 System.out.println("ERROR. Solo se admite formato numérico.");
@@ -76,69 +97,3 @@ public class Main {
 
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
