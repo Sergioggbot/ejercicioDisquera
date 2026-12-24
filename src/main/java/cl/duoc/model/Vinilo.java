@@ -1,4 +1,4 @@
-package cl.duoc;
+package cl.duoc.model;
 
 public class Vinilo {
     private int codigo;

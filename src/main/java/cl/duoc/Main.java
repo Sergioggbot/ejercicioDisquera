@@ -1,6 +1,8 @@
 package cl.duoc;
 
-import java.util.List;
+import cl.duoc.model.GestionVinilos;
+import cl.duoc.model.Vinilo;
+
 import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -40,12 +42,18 @@ public class Main {
                     case 2:
                         System.out.println("Ingrese código para buscar: ");
                         int codigo = Integer.parseInt(scan.nextLine());
-                        listaMaestra.buscarPorCod(codigo);
+                        listaMaestra.buscarCod(codigo);
                         break;
                     case 3:
-                        listaMaestra.verCatalogo();
+
+                        for(Vinilo vinilo : listaMaestra.verCatalogo()){
+                            System.out.println("");
+                            System.out.println("=*=*=*=*=*=*=*==*=*=*=*=*\nArtista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
+                                    "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp()+"\n*=*=*=*=*=*=*=*=*=*=*");
+                            System.out.println("");
+                        }
                         break;
-                    case 9:
+                    case 0:
                         System.out.println("BYE BYE");
                         continuar = false;
                         break;

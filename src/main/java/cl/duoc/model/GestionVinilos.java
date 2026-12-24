@@ -1,4 +1,4 @@
-package cl.duoc;
+package cl.duoc.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,18 +29,7 @@ public class GestionVinilos{
         lista = encontrado;
 
     }
-    public boolean buscarPorCod(int codigo){
-        boolean encontrado = false;
-        for (Vinilo vinilo : lista){
-            if(vinilo.getCodigo() == codigo) {
-                System.out.println("*=*=* Vinilo encontrado *=*=* \n" + vinilo.getArtista() + "Artista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
-                        "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp());
-                encontrado = true;
-            }
-        }
-        if(!encontrado)System.out.println("*=*=* VINILO NO ENCONTRADO *=*=*\nVerifica que el código esté bien escrito.");
-        return encontrado;
-    }
+
     public Vinilo buscarCod(int codigo){
         for(Vinilo vinilo : lista){
             if(vinilo.getCodigo() == codigo){
@@ -50,13 +39,8 @@ public class GestionVinilos{
             }
         }return null;
     }
-    public void verCatalogo(){
-        for(Vinilo vinilo : lista){
-            System.out.println("");
-            System.out.println("=*=*=*=*=*=*=*==*=*=*=*=*\nArtista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
-                    "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp()+"\n*=*=*=*=*=*=*=*=*=*=*");
-            System.out.println("");
-        }
+    public List<Vinilo> verCatalogo(){
+        return lista;
     }
     public void actualizarPorCod(int codigo, int stockDisp){
         Vinilo vin = buscarCod(codigo);
@@ -66,8 +50,15 @@ public class GestionVinilos{
         else{
             System.out.println("ERROR. Código inválido");
         }
-
     }
+    public boolean revisarStock(){
+        for(Vinilo vin : lista){
+            if(vin.getStockDisp() <= 2){
+                return true;
+            }
+        }return false;
+    }
+
 
 
 
