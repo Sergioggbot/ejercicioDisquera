@@ -16,8 +16,8 @@ public class Main {
 
         Vinilo vin = new Vinilo(1234, "Paramore", "Riot!", "Rock alternativo", 21990, 4);
         Vinilo vin1 = new Vinilo(1232, "Daft Punk", "Discovery", "Electrónica", 25990, 2);
-        listaMaestra.registrarVinilo(vin);
-        listaMaestra.registrarVinilo(vin1);
+        listaMaestra.añadirEnLista(vin);
+        listaMaestra.añadirEnLista(vin1);
         String menu = """
                 *=*=*=* DISQUERA *=*=*=*
                 
@@ -47,6 +47,33 @@ public class Main {
                     case 1:
                         System.out.println("En proceso...");
                         break;
+                        System.out.println("*=*=*=*=*=* Bienvenido al sistema de registro de Vinilos *=*=*=*=*=*");
+                        System.out.println("Ingrese los datos solicitados a continuación: ");
+                        System.out.println("Código: ");
+
+			int codigo = Integer.parseInt(scan.nextLine());
+                        System.out.println("Artista: ");
+			String artista = scan.nextLine();
+                        System.out.println("Album: ");
+			String nombreAlbum = scan.nextLine();
+                        System.out.println("Género: ");
+			String generoMusical = scan.NextLine();
+                        System.out.println("Precio: ");
+			double precioVenta = Double.parseDouble(scan.NextLine());
+                        System.out.println("Stock: ");
+			int stockDisp = Integer.parseInt(scan.nextLine());
+			
+			registrarNuevo(codigo, artista, nombreAlbum, generoMusical, precioVenta, stockDisp);
+			
+
+
+
+
+
+
+			
+			
+
                     case 2:
                         System.out.println("Ingrese código para buscar: ");
                         int codigo = Integer.parseInt(scan.nextLine());

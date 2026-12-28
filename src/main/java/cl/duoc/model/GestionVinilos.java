@@ -8,8 +8,12 @@ public class GestionVinilos{
 
 
 
+    public void registrarNuevo(int codigo, String artista, String nombreAlbum, String generoMusical, double precioVenta, int stockDisp){
+	    Vinilo newVin = new Vinilo(int codigo, String artista, String nombreAlbum, String generoMusical, double preicoVenta, int stockDisp);
+	    añadirEnLista(newVin);
+    }
 
-    public void registrarVinilo(Vinilo vin){
+    public void añadirEnLista(Vinilo vin){
         for(Vinilo vinilo: lista){
             if(vinilo.getCodigo() == vin.getCodigo())throw new IllegalArgumentException("ERROR. El código ya se encuentra registrado");
         }
