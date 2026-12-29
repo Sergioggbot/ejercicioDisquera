@@ -8,37 +8,42 @@ public class GestionVinilos{
 
 
 
-    public void registrarNuevo(int codigo, String artista, String nombreAlbum, String generoMusical, double precioVenta, int stockDisp){
-	    Vinilo newVin = new Vinilo(int codigo, String artista, String nombreAlbum, String generoMusical, double preicoVenta, int stockDisp);
-	    añadirEnLista(newVin);
+    public boolean registrarNuevo(int codigo, String artista, String nombreAlbum, String generoMusical, double precioVenta, int stockDisp){
+	    Vinilo newVin = new Vinilo(codigo, artista, nombreAlbum, generoMusical, precioVenta, stockDisp);
+        if(newVin != null){
+            añadirEnLista(newVin);
+            return true;
+        }else{
+            return false;
+        }
+
+    }
+    public boolean eliminarVinilo(Vinilo vin){
+        if(vin == null){
+            return false;
+        }else{
+        lista.remove(vin);
+        return true;
+        }
     }
 
-    public void añadirEnLista(Vinilo vin){
-        for(Vinilo vinilo: lista){
-            if(vinilo.getCodigo() == vin.getCodigo())throw new IllegalArgumentException("ERROR. El código ya se encuentra registrado");
+
+
+    public boolean añadirEnLista(Vinilo vin) {
+        if(vin == null)return false;
+        for(Vinilo vin2 : lista){
+            if(vin2.getCodigo() == vin.getCodigo())return false;
         }
         lista.add(vin);
+        return true;
     }
     public List<Vinilo> listar(){
         return this.lista;
     }
 
-    public void eliminarPorCod(int codigo){
-        List<Vinilo> encontrado = new ArrayList<>();
-        for(Vinilo vin : lista){
-            if(vin.getCodigo() != codigo) {
-                encontrado.add(vin);
-            }
-        }
-        lista = encontrado;
-
-    }
-
     public Vinilo buscarCod(int codigo){
         for(Vinilo vinilo : lista){
             if(vinilo.getCodigo() == codigo){
-                System.out.println("*=*=* Vinilo encontrado *=*=*\nArtista: " + vinilo.getArtista() + "\nAlmbum: " + vinilo.getNombreAlbum() +
-                        "\nGénero: " + vinilo.getGeneroMusical() + "\nPrecio: " + vinilo.getPrecioVenta() + "\nStock disponible: " + vinilo.getStockDisp());
                 return vinilo;
             }
         }return null;
@@ -46,15 +51,8 @@ public class GestionVinilos{
     public List<Vinilo> verCatalogo(){
         return lista;
     }
-    public void actualizarPorCod(int codigo, int stockDisp){
-        Vinilo vin = buscarCod(codigo);
-        if(vin != null) {
-            vin.setStockDisp(stockDisp);
-        }
-        else{
-            System.out.println("ERROR. Código inválido");
-        }
-    }
+
+
     public List<Vinilo> revisarStock(){
         List<Vinilo> reponer = new ArrayList<>();
         for(Vinilo vin : lista){
@@ -63,4 +61,44 @@ public class GestionVinilos{
             }
         }return reponer;
     }
+
+    //ACTUALIZAR CAMPOS
+    public boolean actualizarStock(Vinilo vin, int stockDisp) {
+        if(vin == null)return false;
+        if(stockDisp <= 0)return false;
+        vin.setStockDisp(stockDisp);
+        return true;
+    }
+    public boolean actualizarArtista(Vinilo vin, String artista){
+        if(vin == null)return false;
+        if(artista.isBlank())return false;
+        vin.setArtista(artista);
+        return true;
+    }
+    public boolean actualizarCodigo(Vinilo vin, int codigo){
+        if(vin == null)return false;
+        if(codigo <= 0)return false;
+        vin.setCodigo(codigo);
+        return true;
+    }
+    public boolean actualizarAlbum(Vinilo vin, String album){
+        if(vin == null)return false;
+        if(album.isBlank())return false;
+        vin.setNombreAlbum(album);
+        return true;
+    }
+    public boolean actualizarGenero(Vinilo vin, String genero){
+        if(vin == null)return false;
+        if(genero.isBlank())return false;
+        vin.setNombreAlbum(genero);
+        return true;
+    }
+    public boolean actualizarPrecio(Vinilo vin, double precio){
+        if(vin == null)return false;
+        if(precio <= 0)return false;
+        vin.setPrecioVenta(precio);
+        return true;
+    }
+    //
+
 }
