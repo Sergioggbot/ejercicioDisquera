@@ -105,14 +105,6 @@ public class Main {
 
                         break;
 
-
-
-
-
-
-			
-			
-
                     case 2:
                         System.out.println("Ingrese código para buscar: ");
                         int codigo2 = Integer.parseInt(scan.nextLine());
@@ -141,75 +133,64 @@ public class Main {
                         break;
 
                     case 4:
-			System.out.println(menu2);
-			int codigoBuscar = Integer.parseInt(scan.nextLine());
-			Vinilo vin3 = listaMaestra.buscarCod(codigoBuscar);
-			if(vin3 == null){
-				System.out.println("Error de Búsqueda. Inténtelo nuevamente.");
-				break;
-			}
+                        System.out.println(menu2);
+                        int codigoBuscar = Integer.parseInt(scan.nextLine());
+                        Vinilo vin3 = listaMaestra.buscarCod(codigoBuscar);
+                        if(vin3 == null){
+                            System.out.println("Error de Búsqueda. Inténtelo nuevamente.");
+                            break;
+                        }
 
-			System.out.println("Vinilo Encontrado: \n"+vin3.getNombreAlbum);
-			boolean continuar2 = true;
-			while(continuar2){
+                        System.out.println("Vinilo Encontrado: \n"+vin3.getNombreAlbum());
+                        boolean continuar2 = true;
+                        while(continuar2) {
 
-			System.out.println(menu3);
-			int opcion2 = Integer.parseInt(scan.nextLine());
-			switch(opcion2){
-				case 1:
+                            System.out.println(menu3);
+                            int opcion2 = Integer.parseInt(scan.nextLine());
+                            switch (opcion2) {
+                                case 1:
 
-				System.out.println("Nuevo código: ");
-				int codigo = Integer.parseInt(scan.nextLine());
-				listaMaestra.actualizarCodigo(vin3, codigo);
-				break;
+                                    System.out.println("Nuevo código: ");
+                                    int codigo3 = Integer.parseInt(scan.nextLine());
+                                    listaMaestra.actualizarCodigo(vin3, codigo3);
+                                    break;
 
-				case 2:
-				System.out.println("Nuevo Artista: ");
-				String artista = scan.nextLine();
-				listaMaestra.actualizarArtista(vin3, artista);
-				break;
+                                case 2:
+                                    System.out.println("Nuevo Artista: ");
+                                    String artista2 = scan.nextLine();
+                                    listaMaestra.actualizarArtista(vin3, artista2);
+                                    break;
 
-				case 3:
-				System.out.println("Nuevo Album: ");
-				String album = scan.nextLine();
-				listaMaestra.actualizarAlbum(vin3, album);
-				break;
+                                case 3:
+                                    System.out.println("Nuevo Album: ");
+                                    String album = scan.nextLine();
+                                    listaMaestra.actualizarAlbum(vin3, album);
+                                    break;
 
-				case 4:
-				System.out.println("Nuevo Género: ");
-				String genero = scan.nextLine();
-				listaMaestra.actualizarGenero(vin3, genero);
-				break;
+                                case 4:
+                                    System.out.println("Nuevo Género: ");
+                                    String genero = scan.nextLine();
+                                    listaMaestra.actualizarGenero(vin3, genero);
+                                    break;
 
-				case 5:
-				System.out.println("Nuevo Precio: ");
-				double precio = Double.parseDouble(scan.nextLine());
-				listaMaestra.actualizarPrecio(vin3, precio);
-				break;
-				
-				case 6:
-				System.out.println("Nuevo Stock: ");
-				int stock = Integer.parseInt(scan.nextLine());
-				listaMaestra.actualizarStock(vin3, stock);
-				break;
-				
-				case 0:
-				continuar2 = false;
+                                case 5:
+                                    System.out.println("Nuevo Precio: ");
+                                    double precio = Double.parseDouble(scan.nextLine());
+                                    listaMaestra.actualizarPrecio(vin3, precio);
+                                    break;
 
+                                case 6:
+                                    System.out.println("Nuevo Stock: ");
+                                    int stock = Integer.parseInt(scan.nextLine());
+                                    listaMaestra.actualizarStock(vin3, stock);
+                                    break;
 
-				
+                                case 0:
+                                    continuar2 = false;
+                            }
+                        }
+                        break;
 
-
-
-			}
-			
-
-								
-
-
-
-
-		
                     case 5:
                         List<Vinilo> revisarStock = listaMaestra.revisarStock();
                         if(!revisarStock.isEmpty()){
