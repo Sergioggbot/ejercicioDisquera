@@ -114,21 +114,21 @@ public class GestionVinilos{
     }
     public List<Vinilo> buscarPorAlbum(String album){
     	List<Vinilo> albumEncontrado = new ArrayList<>();
-	if(album == null || album.isBlank())return albumEncontrado;
-	for(Vinilo vin : lista){
-		if(vin.getAlbum().equalsIgnoreCase(album.trim())){
-			albumEncontrado.add(vin);
-		}
-	}return albumEncontrado;
+	    if(album == null || album.isBlank())return albumEncontrado;
+	    for(Vinilo vin : lista){
+		    if(vin.getNombreAlbum().equalsIgnoreCase(album.trim())){
+			    albumEncontrado.add(vin);
+		    }
+	    }return albumEncontrado;
     }
     public List<Vinilo> buscarPorGenero(String genero){
     	List<Vinilo> generoEncontrado = new ArrayList<>();
-	if(genero == null || genero.isBlank())return encontrado;
-	for(Vinilo vin : lista){
-		if(vin.getGenero().equalsIgnoreCase(genero.trim())){
-			generoEncontrado.add(vin);	
-		}
-	}
+	    if(genero == null || genero.isBlank())return generoEncontrado;
+	    for(Vinilo vin : lista){
+		    if(vin.getGeneroMusical().equalsIgnoreCase(genero.trim())){
+			    generoEncontrado.add(vin);
+		    }
+	    }return generoEncontrado;
     }
 
     //BÚSQUEDA SEGUN ATRIBUTO

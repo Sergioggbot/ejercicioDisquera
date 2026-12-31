@@ -59,4 +59,16 @@ public class Vinilo {
         if(stock < 0)throw new IllegalArgumentException("ERROR. Stock inválido.");
         this.stockDisp = stock;
     }
+
+    @Override
+    public String toString() {
+        return  "*=*=*=*=*=*=*=*=*=*=*=*=*=*=*"+
+                "\nCódigo: " + codigo +
+                "\nArtista: " + artista +
+                "\nAlbum: " + nombreAlbum +
+                "\nGénero: " + generoMusical +
+                "\nPrecio: " + precioVenta +
+                "\nStock: " + stockDisp+
+                "\n*=*=*=*=*=*=*=*=*=*=*=*=*=*=*";
+    }
 }
