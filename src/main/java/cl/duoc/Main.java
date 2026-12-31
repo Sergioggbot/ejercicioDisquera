@@ -194,6 +194,7 @@ public class Main {
 				break;
 				
 				case 0:
+				continuar2 = false;
 
 
 				
