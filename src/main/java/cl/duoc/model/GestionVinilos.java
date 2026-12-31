@@ -41,13 +41,6 @@ public class GestionVinilos{
         return this.lista;
     }
 
-    public Vinilo buscarCod(int codigo){
-        for(Vinilo vinilo : lista){
-            if(vinilo.getCodigo() == codigo){
-                return vinilo;
-            }
-        }return null;
-    }
     public List<Vinilo> verCatalogo(){
         return lista;
     }
@@ -101,6 +94,14 @@ public class GestionVinilos{
     }
     //ACTUALIZAR CAMPOS
     //BÚSQUEDA SEGUN ATRIBUTO
+    
+    public Vinilo buscarCod(int codigo){
+        for(Vinilo vinilo : lista){
+            if(vinilo.getCodigo() == codigo){
+                return vinilo;
+            }
+        }return null;
+    }
     public List<Vinilo> buscarPorArtista(String artista){
         List<Vinilo>artistaEncontrado= new ArrayList<>();
         if(artista == null || artista.isBlank())return artistaEncontrado;
@@ -111,7 +112,24 @@ public class GestionVinilos{
         }
         return artistaEncontrado;
     }
-
+    public List<Vinilo> buscarPorAlbum(String album){
+    	List<Vinilo> albumEncontrado = new ArrayList<>();
+	if(album == null || album.isBlank())return albumEncontrado;
+	for(Vinilo vin : lista){
+		if(vin.getAlbum().equalsIgnoreCase(album.trim())){
+			albumEncontrado.add(vin);
+		}
+	}return albumEncontrado;
+    }
+    public List<Vinilo> buscarPorGenero(String genero){
+    	List<Vinilo> generoEncontrado = new ArrayList<>();
+	if(genero == null || genero.isBlank())return encontrado;
+	for(Vinilo vin : lista){
+		if(vin.getGenero().equalsIgnoreCase(genero.trim())){
+			generoEncontrado.add(vin);	
+		}
+	}
+    }
 
     //BÚSQUEDA SEGUN ATRIBUTO
 
