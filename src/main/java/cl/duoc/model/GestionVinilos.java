@@ -99,6 +99,21 @@ public class GestionVinilos{
         vin.setPrecioVenta(precio);
         return true;
     }
-    //
+    //ACTUALIZAR CAMPOS
+    //BÚSQUEDA SEGUN ATRIBUTO
+    public List<Vinilo> buscarPorArtista(String artista){
+        List<Vinilo>artistaEncontrado= new ArrayList<>();
+        if(artista == null || artista.isBlank())return artistaEncontrado;
+        for(Vinilo vin : lista){
+            if(vin.getArtista().equalsIgnoreCase(artista.trim())){
+                artistaEncontrado.add(vin);
+            }
+        }
+        return artistaEncontrado;
+    }
+
+
+    //BÚSQUEDA SEGUN ATRIBUTO
 
 }
+
