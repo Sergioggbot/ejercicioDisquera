@@ -37,6 +37,30 @@ public class Main {
                 *=*=*=*=*=*=*=*=*=*=*=*=*
                 """;
 
+	String menu2 = """ 
+		
+		*=*=*=* Actualizar Campos *=*=*=*
+		
+		Ingrese el código del Vinilo que desea actualizar:
+
+		""";
+	String menu3 = """ 
+		*=*=*=* Actualizar Campos *=*=*=*
+
+		1. Código
+		2. Artista
+		3. Album
+		4. Género
+		5. Precio 
+		6. Stock
+
+		0. Volver al menú principal
+
+		*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+		Seleccione el campo que desea actualizar:
+				
+		""";
+
         boolean continuar = true;
         while(continuar){
             System.out.println(menu1);
@@ -117,27 +141,74 @@ public class Main {
                         break;
 
                     case 4:
-                        /*
-                        System.out.println("Ingresa el código del disco que quieres actualizar: ");
-                        int codigoB = Integer.parseInt(scan.nextLine());
-                        Vinilo actualizar = listaMaestra.buscarCod(codigoB);
-                        if(actualizar == null) {
-                            System.out.println("No se ha encontrado el vinilo solicitado.");
-                            break;
-                        }else{
+			System.out.println(menu2);
+			int codigoBuscar = Integer.parseInt(scan.nextLine());
+			Vinilo vin3 = listaMaestra.buscarCod(codigoBuscar);
+			if(vin3 == null){
+				System.out.println("Error de Búsqueda. Inténtelo nuevamente.");
+				break;
+			}
 
-                            System.out.println("Ingresa el nuevo stock disponible: ");
-                            int stockNuevo = Integer.parseInt(scan.nextLine());
+			System.out.println("Vinilo Encontrado: \n"+vin3.getNombreAlbum);
+			boolean continuar2 = true;
+			while(continuar2){
 
-                            if(!listaMaestra.actualizarStock(actualizar, stockNuevo)){
-                                System.out.println("El stock ingresado es debe ser mayor a 0.");
-                                break;
-                            }
-                            System.out.println("Stock actualizado correctamente.");
-                        }
-                        break;
+			System.out.println(menu3);
+			int opcion2 = Integer.parseInt(scan.nextLine());
+			switch(opcion2){
+				case 1:
 
-                         */
+				System.out.println("Nuevo código: ");
+				int codigo = Integer.parseInt(scan.nextLine());
+				listaMaestra.actualizarCodigo(vin3, codigo);
+				break;
+
+				case 2:
+				System.out.println("Nuevo Artista: ");
+				String artista = scan.nextLine();
+				listaMaestra.actualizarArtista(vin3, artista);
+				break;
+
+				case 3:
+				System.out.println("Nuevo Album: ");
+				String album = scan.nextLine();
+				listaMaestra.actualizarAlbum(vin3, album);
+				break;
+
+				case 4:
+				System.out.println("Nuevo Género: ");
+				String genero = scan.nextLine();
+				listaMaestra.actualizarGenero(vin3, genero);
+				break;
+
+				case 5:
+				System.out.println("Nuevo Precio: ");
+				double precio = Double.parseDouble(scan.nextLine());
+				listaMaestra.actualizarPrecio(vin3, precio);
+				break;
+				
+				case 6:
+				System.out.println("Nuevo Stock: ");
+				int stock = Integer.parseInt(scan.nextLine());
+				listaMaestra.actualizarStock(vin3, stock);
+				break;
+				
+				case 0:
+
+
+				
+
+
+
+			}
+			
+
+								
+
+
+
+
+		
                     case 5:
                         List<Vinilo> revisarStock = listaMaestra.revisarStock();
                         if(!revisarStock.isEmpty()){
