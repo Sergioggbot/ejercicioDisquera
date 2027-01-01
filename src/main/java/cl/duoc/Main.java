@@ -71,6 +71,8 @@ public class Main {
                 2. Búsqueda por Album
                 3. Búsqueda por Género
                 
+                0. Volver al menú principal
+                
                 Ingrese una opción:
                 """;
 
@@ -198,6 +200,7 @@ public class Main {
 
                                     case 0:
                                         continuar2 = false;
+                                        break;
                                 }
                             }
                             break;
@@ -232,11 +235,43 @@ public class Main {
                                 switch(opcion2){
                                     case 1:
                                         System.out.println("Ingrese el nombre del artista: ");
-                                        String artistaBuscar = scan.nextLine();
-                                        List<Vinilo> encontrado = listaMaestra.buscarPorArtista(artistaBuscar);
-                                        for(Vinilo vin4 : encontrado){
-                                            System.out.println();
+                                        List<Vinilo> encontrado = listaMaestra.buscarPorArtista(scan.nextLine());
+                                        if(encontrado.isEmpty()){
+                                            System.out.println("No se ha encontrado material relacionado a ese artista.");
+                                            break;
                                         }
+                                        System.out.println("Vinilos encontrados: ");
+                                        for(Vinilo vin4 : encontrado){
+                                            System.out.println(vin4);
+                                        }break;
+
+                                    case 2:
+                                        System.out.println("Ingrese el nombre del album: ");
+                                        List<Vinilo> encontrado2 = listaMaestra.buscarPorAlbum(scan.nextLine());
+                                        if(encontrado2.isEmpty()){
+                                            System.out.println("No se ha encontrado un album con ese nombre.");
+                                            break;
+                                        }
+                                        for(Vinilo vin4 : encontrado2){
+                                            System.out.println("Album hallado: ");
+                                            System.out.println(vin4);
+                                        }
+                                        break;
+                                    case 3:
+                                        System.out.println("Ingrese género: ");
+                                        List<Vinilo> encontrado3 = listaMaestra.buscarPorGenero(scan.nextLine());
+                                        if(encontrado3.isEmpty()){
+                                            System.out.println("No se ha encontrado un album relacionado a ese género.");
+                                            break;
+                                        }
+                                        for(Vinilo vin4 : encontrado3){
+                                            System.out.println("Album hallado: ");
+                                            System.out.println(vin4);
+                                        }
+                                        break;
+                                    case 0:
+                                        continuar3 = false;
+                                        break;
                                 }
 
                             }
